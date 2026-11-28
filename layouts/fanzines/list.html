@@ -122,7 +122,8 @@
       var order = cards.map(function (c) {
         var a = c.querySelector("a.fanzine-cover-link");
         var t = c.querySelector(".fanzine-card-title a");
-        return { href: a ? a.getAttribute("href") : null, title: t ? t.textContent.trim() : "" };
+        var img = c.querySelector("a.fanzine-cover-link img");
+        return { href: a ? a.getAttribute("href") : null, title: t ? t.textContent.trim() : "", cover: img ? img.getAttribute("src") : null };
       }).filter(function (o) { return !!o.href; });
       try { sessionStorage.setItem("fanzineOrder", JSON.stringify(order)); } catch (e) {}
     }

@@ -227,14 +227,29 @@
         if (order[i] && order[i].href === current) { idx = i; break; }
       }
       if (idx < 0) return;
+      function coverImg(src) {
+        return src ? '<img src="' + src + '" alt="" class="h-16 w-auto rounded object-cover" loading="lazy" decoding="async">' : '';
+      }
       var html = '<hr class="border-dotted border-neutral-300 dark:border-neutral-600"><div class="flex justify-between pt-3 gap-4">';
       if (idx > 0) {
-        html += '<a class="flex items-center gap-3 text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400" href="' + order[idx-1].href + '"><span class="inline-block rtl:rotate-180">&larr;</span>&ensp;' + order[idx-1].title + '</a>';
+        var prev = order[idx - 1];
+        html += '<span class="flex flex-col">';
+        html += '<a class="flex items-center gap-3 text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400" href="' + prev.href + '">';
+        html += coverImg(prev.cover);
+        html += '<span class="leading-6"><span class="inline-block rtl:rotate-180">&larr;</span>&ensp;' + prev.title + '</span>';
+        html += '</a>';
+        html += '</span>';
       } else {
         html += '<span></span>';
       }
       if (idx < order.length - 1) {
-        html += '<a class="flex items-center gap-3 text-right text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400" href="' + order[idx+1].href + '">' + order[idx+1].title + '&ensp;<span class="inline-block rtl:rotate-180">&rarr;</span></a>';
+        var next = order[idx + 1];
+        html += '<span class="flex flex-col items-end">';
+        html += '<a class="flex items-center gap-3 text-right text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400" href="' + next.href + '">';
+        html += '<span class="leading-6">' + next.title + '&ensp;<span class="inline-block rtl:rotate-180">&rarr;</span></span>';
+        html += coverImg(next.cover);
+        html += '</a>';
+        html += '</span>';
       } else {
         html += '<span></span>';
       }
