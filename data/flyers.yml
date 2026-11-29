@@ -6,9 +6,6 @@
 - link: /images/gallery/charles.png
   name: charles
   date: '2026-12-05'
-- link: /images/gallery/chasqui2.jpg
-  name: chasqui2
-  date: '2026-11-28'
 - link: /images/gallery/chasqui5.jpg
   name: chasqui5
   date: '2026-12-06'
@@ -23,18 +20,6 @@
 - link: /images/gallery/gemsa.jpg
   name: gemsa
   date: '2026-12-02'
-- link: /images/gallery/ronda28-11.jpg
-  name: ronda28-11
-  date: '2026-11-28'
-  time: '18:00'
-- link: /images/gallery/sabo-base-lab-entrac.webp
-  name: sabo-base-lab-entrac
-  date: '2026-11-28'
-  time: '20:30'
-- link: /images/gallery/conser28-11.jpg
-  name: conser28-11
-  date: '2026-11-28'
-  time: '20:00'
 - link: /images/gallery/fronda.jpg
   name: fronda
   date: '2026-12-17'
