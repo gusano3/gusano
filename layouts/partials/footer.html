@@ -37,7 +37,7 @@
     {{/* Copyright */}}
     {{ if .Site.Params.footer.showCopyright | default true }}
       <p class="text-sm text-neutral-500 dark:text-neutral-400">
-        {{- with replace .Site.Params.copyright "{ year }" now.Year }}
+        {{- with replace .Site.Params.copyright "{ year }" (now.Format "2006") }}
           {{ . | markdownify }}
         {{- else }}
           &copy;
@@ -60,6 +60,11 @@
       </p>
     {{ end }}
   </div>
+  <p class="text-xs text-neutral-500 dark:text-neutral-400 mt-2">
+    <a class="hover:underline" href="{{ "privacidad/" | relURL }}">Privacidad</a>
+    ·
+    <a class="hover:underline" href="{{ "politica-comentarios/" | relURL }}">Política de comentarios</a>
+  </p>
   {{ if not .Site.Params.disableImageZoom | default true }}
     <script>
       mediumZoom(document.querySelectorAll("img:not(.nozoom)"), {

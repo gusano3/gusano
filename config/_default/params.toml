@@ -25,12 +25,14 @@ rssnext = { }
 advertisement = { }
 defaultBackgroundImage = "under.jpg"
 
+copyright = "© { year } Audio Gusano — Todos los derechos reservados. Prohibido el uso del contenido para entrenamiento de modelos de IA o scraping automatizado."
+
 [header]
 layout = "basic"
 
 [footer]
 showMenu = true
-showCopyright = false
+showCopyright = true
 showThemeAttribution = false
 showAppearanceSwitcher = false
 showScrollToTop = true

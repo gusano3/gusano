@@ -29,6 +29,10 @@
   {{ with .Params.robots }}
     <meta name="robots" content="{{ . }}">
   {{ end }}
+  <meta name="robots" content="noai, noimageai">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
+  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), interest-cohort=()">
   <link rel="canonical" href="{{ .Permalink }}">
   {{ range .AlternativeOutputFormats }}
     {{ printf `

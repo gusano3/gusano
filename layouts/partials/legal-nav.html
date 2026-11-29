@@ -1,0 +1,14 @@
+{{ $items := slice
+  (dict "title" "Contacto" "url" "/contacto/")
+  (dict "title" "Privacidad" "url" "/privacidad/")
+  (dict "title" "Política de comentarios" "url" "/politica-comentarios/")
+}}
+<nav class="flex flex-wrap gap-2 mb-6 text-sm" aria-label="Secciones legales">
+  {{ range $items }}
+    {{ $current := eq $.RelPermalink .url }}
+    <a href="{{ .url | relURL }}"
+       class="px-3 py-1 rounded-full border {{ if $current }}bg-primary-500 text-white border-primary-500{{ else }}border-neutral-300 dark:border-neutral-600 hover:bg-neutral-100 dark:hover:bg-neutral-800{{ end }}">
+      {{ .title }}
+    </a>
+  {{ end }}
+</nav>
