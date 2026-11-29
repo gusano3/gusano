@@ -1,6 +1,6 @@
 ---
 date : 2026-11-15
-title : "Oesterheld en el Luz Bajita Desk"
+title : "Oesterheld en Luz Bajita Desk"
 weight: -80
 bandas: [Oesterheld]
 espacios: [Luz Bajita]
