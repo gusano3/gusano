@@ -16,7 +16,7 @@ heroStyle: background
 
 ---
 
-# Estrevista por Tomás Garibotti
+# Entrevista por Tomás Garibotti
 
 {{< track show="luz-bajita/oesterheld" track="oesterheld" >}}
 
