@@ -14,6 +14,31 @@
 #   flac/wav descarga en alta calidad, mismo criterio
 #   duration segundos (lo rellena sync-archive.py desde la metadata de archive.org)
 # Si la pista tiene `mp3`, gana sobre `src`.
+- id: luz-bajita/oesterheld
+  date: '2026-11-15'
+  title: Oesterheld en el Luz Bajita Desk
+  tracks:
+  - id: oesterheld
+    artist: Oesterheld
+    title: Oesterheld - Oesterheld en el Luz Bajita Desk
+    src: 01%20-%20Oesterheld%20-%20Oesterheld%20en%20el%20Luz%20Bajita%20Desk%20(2026-11-15).wav
+    fmt: wav
+    wav: 01%20-%20Oesterheld%20-%20Oesterheld%20en%20el%20Luz%20Bajita%20Desk%20(2026-11-15).wav
+    duration: 510
+  - id: oesterheld-2
+    artist: Oesterheld
+    title: Oesterheld - Oesterheld en el Luz Bajita Desk
+    src: 02%20-%20Oesterheld%20-%20Oesterheld%20en%20el%20Luz%20Bajita%20Desk%20(2026-11-15).wav
+    fmt: wav
+    wav: 02%20-%20Oesterheld%20-%20Oesterheld%20en%20el%20Luz%20Bajita%20Desk%20(2026-11-15).wav
+    duration: 2425
+  space: Luz Bajita
+  bands:
+  - Oesterheld
+  cover: /recitales/luz-bajita/oesterheld/featured.jpg
+  page: /recitales/luz-bajita/oesterheld/
+  archive: live-2026-11-15-oesterheld-en-el-luz-bajita-desk
+  archive_url: https://archive.org/details/live-2026-11-15-oesterheld-en-el-luz-bajita-desk
 - id: el-portal-del-tango/cruz-del-sur
   date: '2026-11-14'
   title: Cruz del Sur en El Portal del Tango

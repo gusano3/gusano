@@ -92,6 +92,7 @@ OVERRIDES = {
     # the item says "Latesa" and its file says "Valquirias", so exact venue and
     # band matching both miss.
     "plaza-charo/valquirias": "live-2025-11-08-12va-marcha-del-orgullo",
+    "luz-bajita/oesterheld": "live-2026-11-15-oesterheld-en-el-luz-bajita-desk",
 }
 
 # Front matter dates that are known to be off by a day.

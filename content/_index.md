@@ -7,10 +7,10 @@ Nueva sección de fanzines. Si querés sumar el tuyo enviame un mail a escalofri
 {{< /new >}}
 -->
 
-<!-- {{< new title="Nueva Entrada" image="/recitales/el-portal-del-tango/cruz-del-sur/featured.jpg" link="https://audiogusano.neocities.org/recitales/el-portal-del-tango/cruz-del-sur/" button="Ir al evento" close="oki" >}}
-Cruz del Sur en El Portal del Tango 14-11-26.
+{{< new title="Nueva Entrada" image="/recitales/luz-bajita/oesterheld/featured.jpg" link="https://audiogusano.neocities.org/recitales/luz-bajita/oesterheld/" button="Ir al evento" close="oki" >}}
+Oesterheld en Luz Bajita Desk 15-11-26
 {{< /new >}}
--->
+
 <!-- 
 {{< new title="Nuevo botón de accesibilidad" image="/images/accesibilidad.gif" close="oki" >}}
 Nuevo botón de accesibilidad para personas con visibilidad reducida, dislexia o epilepsia.
