@@ -27,6 +27,7 @@ heroStyle: background
 {{< track show="luz-bajita/oesterheld" track="oesterheld-2" >}}
 
 ---
+# Entrada:
 
 ![Entrada](entrada.webp)
 
