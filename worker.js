@@ -38,8 +38,15 @@ function corsHeadersFor(origin) {
   return null;
 }
 
+const SECURITY_HEADERS = {
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Cache-Control': 'no-store',
+};
+
 function json(data, status, extraHeaders) {
-  const headers = { 'Content-Type': 'application/json', ...(extraHeaders || {}) };
+  const headers = { 'Content-Type': 'application/json', ...SECURITY_HEADERS, ...(extraHeaders || {}) };
   return new Response(JSON.stringify(data), { status: status, headers: headers });
 }
 
@@ -56,6 +63,34 @@ async function md5(message) {
   const hashBuffer = await crypto.subtle.digest('MD5', msgUint8);
   const hashArray = Array.from(new Uint8Array(hashBuffer));
   return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+async function verifyTurnstile(env, token, ip) {
+  if (!env.TURNSTILE_SECRET) return true; // not configured -> skip
+  if (!token || typeof token !== 'string') return false;
+  try {
+    const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ secret: env.TURNSTILE_SECRET, response: token, remoteip: ip }),
+    });
+    const data = await res.json();
+    return !!(data && data.success);
+  } catch (e) {
+    return false;
+  }
+}
+
+function validStartedAt(startedAt) {
+  if (startedAt === undefined || startedAt === null || startedAt === '') return true;
+  const n = Number(startedAt);
+  if (!Number.isFinite(n)) return false;
+  const now = Date.now();
+  const elapsed = now - n;
+  // require at least 3s and at most 2h between form load and submit
+  if (elapsed < 3000) return false;
+  if (elapsed > 2 * 60 * 60 * 1000) return false;
+  return true;
 }
 
 async function checkRateLimit(env, ip) {
@@ -90,20 +125,21 @@ export default {
     const origin = request.headers.get('Origin');
     const cors = corsHeadersFor(origin);
 
-    // Rechazar origenes no permitidos (sin cabeceras CORS).
-    if (origin && !cors) {
+    // Rechazar origenes no permitidos (y requests sin Origin: solo el navegador
+    // envia Origin en POST cross-origin; un bot directo no lo tiene).
+    if (!origin || !cors) {
       return new Response(JSON.stringify({ error: 'Origin not allowed' }), {
         status: 403,
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', ...SECURITY_HEADERS },
       });
     }
 
     // Handle CORS preflight
     if (request.method === 'OPTIONS') {
       if (!cors) {
-        return new Response(null, { status: 403 });
+        return new Response(null, { status: 403, headers: SECURITY_HEADERS });
       }
-      return new Response(null, { status: 204, headers: cors });
+      return new Response(null, { status: 204, headers: { ...SECURITY_HEADERS, ...cors } });
     }
 
     const url = new URL(request.url);
@@ -152,6 +188,23 @@ export default {
       return json({ error: 'Invalid JSON' }, 400, cors);
     }
 
+    // Anti-bot: honeypot field must be empty
+    if (body && typeof body.honeypot === 'string' && body.honeypot.trim() !== '') {
+      return json({ error: 'Spam detected' }, 400, cors);
+    }
+    // Anti-bot: minimum time between form load and submit
+    if (body && !validStartedAt(body.startedAt)) {
+      return json({ error: 'Submission too fast' }, 400, cors);
+    }
+    // Turnstile (only enforced when configured and for comment creation)
+    const isReact = !!(body && body.action === 'react');
+    if (!isReact) {
+      const turnstileOk = await verifyTurnstile(env, body && body.turnstileToken, ip);
+      if (!turnstileOk && env.TURNSTILE_SECRET) {
+        return json({ error: 'Captcha verification failed' }, 400, cors);
+      }
+    }
+
     // Live reaction: increment a counter in KV (no rebuild needed)
     if (body && body.action === 'react') {
       const { permalink, commentId, emoji } = body;
@@ -182,8 +235,14 @@ export default {
       return json({ error: 'Message and permalink are required.' }, 400, cors);
     }
 
-    const cleanName = String(name || 'Anónimo').slice(0, 50);
-    const cleanMessage = String(message).slice(0, 1000);
+    const cleanName = String(name || 'Anónimo').trim().slice(0, 50).replace(/[\r\n]+/g, ' ');
+    const cleanMessage = String(message).trim().slice(0, 1000);
+
+    // Basic content anti-spam: reject messages with too many links
+    const linkCount = (cleanMessage.match(/https?:\/\//gi) || []).length;
+    if (linkCount > 5) {
+      return json({ error: 'Too many links' }, 400, cors);
+    }
     let cleanReplyTo = '';
     if (replyTo) {
       const r = String(replyTo);

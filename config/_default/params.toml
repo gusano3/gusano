@@ -78,6 +78,8 @@ showComments = true
 
 [comments]
 workerUrl = "audiogusano-comments.escalofrioexistencial.workers.dev"
+# Cloudflare Turnstile (anti-bot). Dejar vacio para deshabilitar.
+turnstileSiteKey = ""
 
 [list]
 showHero = true

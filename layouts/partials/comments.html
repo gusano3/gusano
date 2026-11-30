@@ -74,6 +74,10 @@
       <!-- Honeypot anti-spam -->
       <input type="text" name="honeypot" class="hidden" style="display:none !important" autocomplete="off">
 
+       {{ with site.Params.comments.turnstileSiteKey }}
+       <div class="cf-turnstile" data-sitekey="{{ . }}" data-theme="dark"></div>
+       {{ end }}
+
       <div>
         <label for="comment-name" class="block text-sm font-medium text-neutral-300 mb-1">
           {{ i18n "comments.name" | default "Nombre (opcional)" }}
@@ -511,6 +515,7 @@
 </style>
 
 <script>
+  var commentFormLoadedAt = Date.now();
   document.getElementById('comment-form').addEventListener('submit', async function(e) {
     e.preventDefault();
     
@@ -545,7 +550,10 @@
       name: form.elements['name'].value.trim() || 'Anónimo',
       message: form.elements['message'].value.trim(),
       permalink: form.elements['permalink'].value,
-      replyTo: form.elements['replyTo'].value.trim()
+      replyTo: form.elements['replyTo'].value.trim(),
+      honeypot: form.elements['honeypot'].value,
+      startedAt: commentFormLoadedAt,
+      turnstileToken: (form.elements['cf-turnstile-response'] && form.elements['cf-turnstile-response'].value) || ''
     };
 
     try {
@@ -931,7 +939,7 @@
             })
             .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
             .replace(/\*([^*]+)\*/g, '<em>$1</em>')
-            .replace(/(https?:\/\/[^\s<]+?\.(?:jpg|jpeg|png|gif|webp|svg)(?:\?[^\s<]*)?)/gi, function (u) { return '<br><img src="' + u + '" alt="" loading="lazy"><br>'; })
+            .replace(/(https?:\/\/[^\s<]+?\.(?:jpg|jpeg|png|gif|webp|svg)(?:\?[^\s<]*)?)/gi, function (u) { return '<br><img src="' + u.replace(/"/g, '%22') + '" alt="" loading="lazy" referrerpolicy="no-referrer"><br>'; })
             .replace(/(\/pepe\/[^<]+?\.(?:gif|png|jpg|jpeg|webp|svg))/gi, function(m) { return '<img src="' + encodeURI(m) + '" alt="" class="pepe-comment" loading="lazy">'; })
             .replace(/\u0000LINK(\d+)\u0000/g, function (m, i) { return __links[+i] || m; })
             .replace(/\n/g, '<br>');
@@ -964,7 +972,7 @@
     // Convert italic *text*
     html = html.replace(/\*([^*]+)\*/g, '<em>$1</em>');
     // Convert image URLs
-    html = html.replace(/(https?:\/\/[^\s<]+?\.(?:jpg|jpeg|png|gif|webp|svg)(?:\?[^\s<]*)?)/gi, function (u) { return '<br><img src="' + u + '" alt="" loading="lazy"><br>'; });
+    html = html.replace(/(https?:\/\/[^\s<]+?\.(?:jpg|jpeg|png|gif|webp|svg)(?:\?[^\s<]*)?)/gi, function (u) { return '<br><img src="' + u.replace(/"/g, '%22') + '" alt="" loading="lazy" referrerpolicy="no-referrer"><br>'; });
     // Convert /pepe/ paths to images
     html = html.replace(/(\/pepe\/[^<]+?\.(?:gif|png|jpg|jpeg|webp|svg))/gi, function(m) { return '<img src="' + encodeURI(m) + '" alt="" class="pepe-comment" loading="lazy">'; });
     // Restore protected links
@@ -1102,4 +1110,8 @@
   });
 })();
 </script>
+
+{{ with site.Params.comments.turnstileSiteKey }}
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+{{ end }}
 {{ end }}

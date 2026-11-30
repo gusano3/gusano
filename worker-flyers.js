@@ -41,12 +41,23 @@ const MAX_VIDEO_BYTES = 10 * 1024 * 1024;
 // Dispatch event type the deploy workflow listens for.
 const DISPATCH_EVENT = 'flyer-uploaded';
 
+const FLYER_SECURITY_HEADERS = {
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+};
+
+function allowedOrigin(env) {
+  return env.ALLOWED_ORIGIN || 'https://audiogusano.neocities.org';
+}
+
 function corsHeaders(env) {
   return {
-    'Access-Control-Allow-Origin': env.ALLOWED_ORIGIN || 'https://audiogusano.neocities.org',
+    'Access-Control-Allow-Origin': allowedOrigin(env),
     'Access-Control-Allow-Methods': 'POST, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type',
     'Access-Control-Max-Age': '86400',
+    ...FLYER_SECURITY_HEADERS,
   };
 }
 
@@ -203,7 +214,15 @@ async function triggerDeploy(env) {
 
 export default {
   async fetch(request, env, ctx) {
+    const origin = request.headers.get('Origin');
     const cors = corsHeaders(env);
+
+    if (!origin || origin !== allowedOrigin(env)) {
+      return new Response(JSON.stringify({ error: 'Origin not allowed' }), {
+        status: 403,
+        headers: { 'Content-Type': 'application/json', ...FLYER_SECURITY_HEADERS },
+      });
+    }
 
     if (request.method === 'OPTIONS') {
       return new Response(null, { headers: cors });
