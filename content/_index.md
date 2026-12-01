@@ -7,9 +7,10 @@ Nueva sección de fanzines. Si querés sumar el tuyo enviame un mail a escalofri
 {{< /new >}}
 -->
 
-{{< new title="Nueva Entrada" image="/recitales/luz-bajita/oesterheld/featured.jpg" link="https://audiogusano.neocities.org/recitales/luz-bajita/oesterheld/" button="Ir al evento" close="oki" >}}
+<!--{{< new title="Nueva Entrada" image="/recitales/luz-bajita/oesterheld/featured.jpg" link="https://audiogusano.neocities.org/recitales/luz-bajita/oesterheld/" button="Ir al evento" close="oki" >}}
 Oesterheld en Luz Bajita Desk 15-11-26
 {{< /new >}}
+-->
 
 <!-- 
 {{< new title="Nuevo botón de accesibilidad" image="/images/accesibilidad.gif" close="oki" >}}
