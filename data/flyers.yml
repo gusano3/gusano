@@ -17,9 +17,6 @@
 - link: /images/gallery/sofa.jpg
   name: sofa
   date: '2026-12-10'
-- link: /images/gallery/gemsa.jpg
-  name: gemsa
-  date: '2026-12-02'
 - link: /images/gallery/fronda.jpg
   name: fronda
   date: '2026-12-17'
@@ -36,6 +33,3 @@
   name: papra
   date: '2026-12-18'
   time: '23:00'
-- link: /images/gallery/oester.jpg
-  name: oester
-  date: '2026-12-04'
