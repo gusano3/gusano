@@ -3,19 +3,12 @@
   date: '2026-12-11'
 - link: /images/gallery/catango.webp
   name: catango
-- link: /images/gallery/chasqui5.jpg
-  name: chasqui5
-  date: '2026-12-06'
 - link: /images/gallery/sofa.jpg
   name: sofa
   date: '2026-12-10'
 - link: /images/gallery/fronda.jpg
   name: fronda
   date: '2026-12-17'
-  time: '20:00'
-- link: /images/gallery/sociedad.jpg
-  name: sociedad
-  date: '2026-12-06'
   time: '20:00'
 - link: /images/gallery/bad-drama-walter.jpg
   name: bad-drama-walter
@@ -35,3 +28,6 @@
 - link: /images/gallery/minga.jpg
   name: minga
   date: '2026-12-11'
+- link: /images/gallery/conser.jpg
+  name: conser
+  date: '2026-12-18'
